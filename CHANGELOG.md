@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0](https://github.com/druewilding/howoldami/compare/v1.3.0...v1.4.0) (2026-12-11)
+
+
+### Features
+
+* Add when will i be, and show answers under the form ([#70](https://github.com/druewilding/howoldami/issues/70)) ([d8109de](https://github.com/druewilding/howoldami/commit/d8109de28aca9d0d800446d0a5ed05bc0d6a5d8b))
+
+
+### Chores
+
+* Update eslint-config-plus-prettier to 4.2.16 ([#73](https://github.com/druewilding/howoldami/issues/73)) ([21e66d6](https://github.com/druewilding/howoldami/commit/21e66d6064ad5fb7bb6c30d979a6e4526ea29794))
+
+
+### Continuous Integration
+
+* Use the shared workflows from druewilding/workflows ([#72](https://github.com/druewilding/howoldami/issues/72)) ([186c9f2](https://github.com/druewilding/howoldami/commit/186c9f2a7753991898bdf7d8209300a4fdccaf05))
+
 ## [1.3.0](https://github.com/druewilding/howoldami/compare/v1.2.9...v1.3.0) (2026-12-11)
 
 
