@@ -53,6 +53,8 @@ Merging to `main` doesn't put anything live. When you're ready to release:
 
 To deploy an older release again, run **Deploy please** by hand and name the version, e.g. `v1.2.9`.
 
+The release, deploy and update workflows call shared ones in [druewilding/workflows](https://github.com/druewilding/workflows), so update actions there.
+
 ## Contributing
 
 Found a bug? Want to add more decimal places? Think we need to display age in minutes, seconds, or milliseconds? Feel free to open an issue or PR!
