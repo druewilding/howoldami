@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="find the day you'll be 10,000 days old, or any other age you like" />
+    <link rel="stylesheet" href="https://unpkg.com/klods-css@2/dist/klods.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <title>when will i be?</title>
+  </head>
+
+  <body>
+    <div class="klods-page">
+      <header class="klods-header modes">
+        <nav class="klods-segmented" aria-label="mode">
+          <a id="mode-how" class="klods-segmented__option" href="../">how old am i?</a>
+          <a id="mode-when" class="klods-segmented__option" href="./" aria-current="page">when will i be?</a>
+        </nav>
+      </header>
+
+      <main class="klods-content klods-content--narrow app">
+        <div class="klods-stack klods-stack--gap-5">
+          <header class="klods-text-center">
+            <h1 class="app__title">when will i be?</h1>
+            <p class="klods-lead klods-muted">find the day you'll be 10,000 days old</p>
+          </header>
+
+          <form id="form" class="klods-card klods-card--elevated klods-form">
+            <div class="klods-field">
+              <label class="klods-label" for="dob">date of birth</label>
+              <input class="klods-input klods-input--lg" type="date" id="dob" name="dob" required />
+            </div>
+            <div class="klods-field">
+              <label class="klods-label" for="n">when will i be</label>
+              <div class="when">
+                <input
+                  class="klods-input klods-input--lg"
+                  type="number"
+                  id="n"
+                  name="n"
+                  min="1"
+                  max="1000000"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="10000"
+                  required
+                />
+                <div class="klods-select-wrapper">
+                  <select class="klods-select klods-input--lg" id="unit" name="unit" aria-label="unit">
+                    <option value="years">years old</option>
+                    <option value="months">months old</option>
+                    <option value="weeks">weeks old</option>
+                    <option value="days" selected>days old</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="klods-button klods-button--primary">tell me</button>
+          </form>
+
+          <section id="result" class="klods-card klods-card--elevated klods-text-center" aria-live="polite" hidden>
+            <p id="lead" class="klods-muted app__intro"></p>
+            <p id="date" class="answer"></p>
+            <p id="distance" class="answer__distance"></p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="klods-footer klods-text-center">
+        Made by <a class="klods-link" href="https://www.druewilding.com/">Drue Wilding</a>
+      </footer>
+    </div>
+
+    <script src="../js/whenwillibe.js"></script>
+  </body>
+</html>
