@@ -3,44 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="your age in years, months, weeks and days, ticking up every second" />
+    <link rel="stylesheet" href="https://unpkg.com/klods-css@2/dist/klods.min.css" />
     <link rel="stylesheet" href="css/style.css" />
     <title>how old am i?</title>
   </head>
 
   <body>
-    <div class="container">
-      <h1>how old am i?</h1>
+    <div class="klods-page">
+      <main class="klods-content klods-content--narrow app">
+        <div class="klods-stack klods-stack--gap-5">
+          <header class="klods-text-center">
+            <h1 class="app__title">how old am i?</h1>
+            <p class="klods-lead klods-muted">your age, ticking up every second</p>
+          </header>
 
-      <br />
+          <form id="form" class="klods-card klods-card--elevated klods-form" hidden>
+            <div class="klods-field">
+              <label class="klods-label" for="dob">date of birth</label>
+              <input class="klods-input klods-input--lg" type="date" id="dob" name="dob" required />
+            </div>
+            <button type="submit" class="klods-button klods-button--primary">tell me</button>
+          </form>
 
-      <form id="form" style="display: none">
-        <p><label for="dob">date of birth:</label></p>
-        <p><input type="date" id="dob" name="dob" /></p>
-        <p><button type="submit" class="button">submit</button></p>
-      </form>
-
-      <div id="result" style="display: none">
-        <p>you are</p>
-        <div class="age-breakdown">
-          <div class="age-unit">
-            <span id="years" class="flip-clock"></span>
-            <label>years old</label>
-          </div>
-          <div class="age-unit">
-            <span id="months" class="flip-clock"></span>
-            <label>months old</label>
-          </div>
-          <div class="age-unit">
-            <span id="weeks" class="flip-clock"></span>
-            <label>weeks old</label>
-          </div>
-          <div class="age-unit">
-            <span id="days" class="flip-clock"></span>
-            <label>days old</label>
-          </div>
+          <section id="result" class="klods-card klods-card--elevated" hidden>
+            <p class="klods-muted klods-text-center app__intro">you are</p>
+            <dl class="ages">
+              <div class="age">
+                <dt>years old</dt>
+                <dd id="years" class="flip-clock"></dd>
+              </div>
+              <div class="age">
+                <dt>months old</dt>
+                <dd id="months" class="flip-clock"></dd>
+              </div>
+              <div class="age">
+                <dt>weeks old</dt>
+                <dd id="weeks" class="flip-clock"></dd>
+              </div>
+              <div class="age">
+                <dt>days old</dt>
+                <dd id="days" class="flip-clock"></dd>
+              </div>
+            </dl>
+            <div class="klods-card__footer app__actions">
+              <a id="reset" class="klods-button klods-button--ghost" href="./">try another date</a>
+            </div>
+          </section>
         </div>
-        <p><a id="reset" class="button" href="/howoldami">reset</a></p>
-      </div>
+      </main>
+
+      <footer class="klods-footer klods-text-center">
+        Made by <a class="klods-link" href="https://www.druewilding.com/">Drue Wilding</a>
+      </footer>
     </div>
 
     <script src="js/script.js"></script>

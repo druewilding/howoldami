@@ -24,7 +24,7 @@ try {
     parsedDate.setHours(0, 0, 0, 0);
 
     updateAge(parsedDate);
-    resultElement.style.display = "block";
+    resultElement.hidden = false;
 
     setInterval(() => {
       updateAge(parsedDate);
@@ -35,7 +35,8 @@ try {
 } catch {
   const formElement = document.getElementById("form");
   if (formElement) {
-    formElement.style.display = "block";
+    formElement.hidden = false;
+    document.getElementById("dob").max = new Date().toLocaleDateString("sv");
   } else {
     console.log("Form element not found.");
   }
@@ -63,11 +64,17 @@ function updateAgeUnit(element, currentValue, previousValue) {
 
   // Split the value into individual digits
   const digits = currentValue.split("");
+  const pointIndex = currentValue.indexOf(".");
   digits.forEach((digit, index) => {
     const span = document.createElement("span");
     span.className = "digit";
-    if (!isNaN(digit)) {
+    if (isNaN(digit)) {
+      span.classList.add("point");
+    } else {
       span.classList.add("card");
+      if (index < pointIndex) {
+        span.classList.add("whole");
+      }
     }
     span.textContent = digit;
 
