@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/druewilding/howoldami/compare/v1.3.0...v1.4.0) (2026-12-11)
+
+
+### Features
+
+* Add when will i be, and show answers under the form ([#70](https://github.com/druewilding/howoldami/issues/70)) ([d8109de](https://github.com/druewilding/howoldami/commit/d8109de28aca9d0d800446d0a5ed05bc0d6a5d8b))
+
 ## [1.3.0](https://github.com/druewilding/howoldami/compare/v1.2.9...v1.3.0) (2026-12-11)
 
 
