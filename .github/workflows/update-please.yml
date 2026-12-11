@@ -24,10 +24,12 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Install npm-check-updates
         run: npm install -g npm-check-updates
@@ -61,11 +63,16 @@ jobs:
           echo "$PR_TITLE" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
+      # Fix what can be fixed. Some development tools have advisories with no
+      # fixed version yet, which makes `npm audit fix` exit with an error, so
+      # only fail if something that gets published is vulnerable.
       - name: Audit dependencies
-        run: npm audit fix ${{ github.event.inputs.target == 'latest' && '--force' || ''}}
+        run: |
+          npm audit fix ${{ github.event.inputs.target == 'latest' && '--force' || ''}} || echo "::warning::Some development dependencies have vulnerabilities with no fix yet"
+          npm audit --omit=dev
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.UPDATE_PLEASE_TOKEN }}
           commit-message: ${{ steps.format-summary.outputs.pr_title }}
