@@ -1,6 +1,6 @@
 # How Old Am I? 🎂
 
-Ever wondered exactly how old you are? Not just in boring old years, but in months, weeks, and days too? With mesmerizing flipping decimals that update every second? Well, wonder no more!
+Ever wondered exactly how old you are? Not just in boring old years, but in months, weeks, and days too? With mesmerising flipping decimals that update every second? Well, wonder no more!
 
 ## What is this thing?
 
@@ -22,6 +22,7 @@ Visit **[druewilding.com/howoldami](https://www.druewilding.com/howoldami/)** to
 ✨ **Real-time updates** - Watch your age tick up every second  
 🎰 **Flip animations** - Each digit flips with a random duration for maximum hypnosis  
 📱 **Responsive design** - Works on your phone when you need an existential crisis on the go  
+🌗 **Light and dark** - Follows your system setting, so your existential crisis matches your wallpaper  
 🎯 **Precise calculations** - Because knowing you're exactly 25.7834291 years old is clearly essential information
 
 ## Why does this exist?
@@ -30,11 +31,25 @@ Sometimes you just need to watch numbers flip and contemplate the passage of tim
 
 ## Local Development
 
+It's plain HTML, CSS and JavaScript, styled with [klods-css](https://www.druewilding.com/klods/). No build step, no framework, no regrets.
+
 1. Clone this repo
-2. Open `index.html` in your browser
-3. Enter your date of birth
-4. Marvel at the beautiful, ever-changing numbers
-5. Question your life choices (optional)
+2. Run `npm install`
+3. Run `npm run dev` and open [localhost:7279](http://localhost:7279)
+4. Enter your date of birth
+5. Marvel at the beautiful, ever-changing numbers
+6. Question your life choices (optional)
+
+Before opening a pull request, run `npm run lint:check` and `npm run format:check`.
+
+## Releasing
+
+Merging to `main` doesn't put anything live. When you're ready to release:
+
+1. Run **Release please** by hand (Actions → Release please → Run workflow). It opens a pull request with the next version and changelog.
+2. Merge that pull request. That makes the release, and the release deploys itself to GitHub Pages.
+
+To deploy an older release again, run **Deploy please** by hand and name the version, e.g. `v1.2.9`.
 
 ## Contributing
 
