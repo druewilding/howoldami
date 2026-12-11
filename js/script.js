@@ -11,36 +11,49 @@ const previousAge = {
   days: "",
 };
 
+const form = document.getElementById("form");
+const dobInput = document.getElementById("dob");
+const whenLink = document.getElementById("mode-when");
+
+let dob = null;
+
+dobInput.max = new Date().toLocaleDateString("sv");
+
+// Fill the form from the address, so a link can open straight to the answer
 const params = new URLSearchParams(window.location.search);
+if (parseDate(params.get("dob"))) dobInput.value = params.get("dob");
 
-try {
-  const dob = params.get("dob");
+showAge();
+setInterval(() => {
+  if (dob) updateAge(dob);
+}, 1000);
 
-  if (dob) {
-    const parsedDate = new Date(dob);
-    if (isNaN(parsedDate)) {
-      throw new Error("Invalid date format.");
-    }
-    parsedDate.setHours(0, 0, 0, 0);
+form.addEventListener("input", showAge);
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  showAge();
+});
 
-    updateAge(parsedDate);
-    resultElement.hidden = false;
-    document.getElementById("mode-when").search = `?dob=${encodeURIComponent(dob)}`;
+function showAge() {
+  const date = parseDate(dobInput.value);
+  dob = date && date <= new Date() ? date : null;
 
-    setInterval(() => {
-      updateAge(parsedDate);
-    }, 1000);
-  } else {
-    throw new Error("dob not found.");
-  }
-} catch {
-  const formElement = document.getElementById("form");
-  if (formElement) {
-    formElement.hidden = false;
-    document.getElementById("dob").max = new Date().toLocaleDateString("sv");
-  } else {
-    console.log("Form element not found.");
-  }
+  whenLink.search = dob ? `?dob=${dobInput.value}` : "";
+  history.replaceState(null, "", dob ? `?dob=${dobInput.value}` : location.pathname);
+  resultElement.hidden = !dob;
+  if (!dob) return;
+
+  // Flip every digit for a new date
+  for (const unit in previousAge) previousAge[unit] = "";
+  updateAge(dob);
+}
+
+// "1990-05-17" as midnight where you are, not midnight UTC
+function parseDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value ?? "");
+  if (!match) return null;
+  const date = new Date(match[1], match[2] - 1, match[3]);
+  return isNaN(date) ? null : date;
 }
 
 function updateAge(dob) {
