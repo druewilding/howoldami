@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/druewilding/howoldami/compare/v1.2.9...v1.3.0) (2026-12-11)
+
+
+### Features
+
+* Redesign with klods-css and add a footer ([#66](https://github.com/druewilding/howoldami/issues/66)) ([bcb5e56](https://github.com/druewilding/howoldami/commit/bcb5e5638684d68b9957d5bf4bae6ebfd181c53b))
+
 ## [1.2.9](https://github.com/druewilding/howoldami/compare/v1.2.8...v1.2.9) (2025-11-22)
 
 
