@@ -17,6 +17,8 @@ All with satisfying flip-clock animations that make you feel like you're watchin
 
 Visit **[druewilding.com/howoldami](https://www.druewilding.com/howoldami/)** to discover your age in unnecessary but delightful detail.
 
+Or flip it round with **[when will i be?](https://www.druewilding.com/howoldami/whenwillibe/)**: pick a number, choose years, months, weeks or days, and find out the exact day you were (or will be) that old. 10,000 days old is a great excuse for a party.
+
 ## Features
 
 ✨ **Real-time updates** - Watch your age tick up every second  

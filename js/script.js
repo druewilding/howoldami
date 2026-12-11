@@ -25,6 +25,7 @@ try {
 
     updateAge(parsedDate);
     resultElement.hidden = false;
+    document.getElementById("mode-when").search = `?dob=${encodeURIComponent(dob)}`;
 
     setInterval(() => {
       updateAge(parsedDate);

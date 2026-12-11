@@ -119,3 +119,42 @@
     animation: none;
   }
 }
+
+/* ── Switching between the two pages ────────────────────────────────────── */
+
+.modes {
+  justify-content: center;
+}
+
+.modes .klods-segmented__option {
+  color: inherit;
+  text-decoration: none;
+}
+
+.modes .klods-segmented__option[aria-current="page"] {
+  color: var(--klods-color-accent-fg);
+  background: var(--klods-color-accent);
+}
+
+/* ── When will i be ─────────────────────────────────────────────────────── */
+
+.when {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--klods-space-2);
+}
+
+.answer {
+  margin: var(--klods-space-1) 0;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  font-weight: 700;
+  line-height: var(--klods-line-height-tight);
+  letter-spacing: -0.02em;
+  color: var(--klods-color-accent);
+  text-wrap: balance;
+}
+
+.answer__distance {
+  margin: 0;
+  color: var(--klods-color-muted);
+}
